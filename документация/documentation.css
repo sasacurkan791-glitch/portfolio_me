@@ -1,0 +1,632 @@
+/* СБРОС СТИЛЕЙ (RESET) */
+* {
+    margin: 0; /* Убирает отступы у всех элементов */
+    padding: 0; /* Убирает внутренние отступы у всех элементов */
+    box-sizing: border-box; /* Ширина элемента включает padding и border */
+}
+
+/* ПЛАВНАЯ ПРОКРУТКА */
+html {
+    scroll-behavior: smooth; /* Включает плавную прокрутку при клике на якорные ссылки */
+}
+
+/* ОСНОВНЫЕ СТИЛИ ДЛЯ ТЕЛА СТРАНИЦЫ */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* Системные шрифты для лучшей производительности */
+    background-color: #0a0a0a; /* Темный фон */
+    color: #ffffff; /* Белый текст */
+    line-height: 1.6; /* Межстрочный интервал для читаемости */
+    overflow-x: hidden; /* Скрывает горизонтальный скролл */
+}
+
+/* КОНТЕЙНЕР ДЛЯ ОГРАНИЧЕНИЯ ШИРИНЫ КОНТЕНТА */
+.container {
+    max-width: 1200px; /* Максимальная ширина контента */
+    margin: 0 auto; /* Центрирование по горизонтали */
+    padding: 0 24px; /* Отступы по бокам для мобильных устройств */
+}
+
+/* ШАПКА САЙТА (ФИКСИРОВАННАЯ) */
+header {
+    background: rgba(10, 10, 10, 0.95); /* Полупрозрачный фон */
+    backdrop-filter: blur(10px); /* Эффект размытия фона под шапкой */
+    position: fixed; /* Фиксированное положение при скролле */
+    width: 100%; /* Растягивается на всю ширину */
+    top: 0; /* Прижимается к верху */
+    z-index: 1000; /* Высокий z-index, чтобы перекрывать другие элементы */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Тонкая полупрозрачная граница */
+}
+
+/* НАВИГАЦИОННОЕ МЕНЮ */
+nav {
+    display: flex; /* Гибкий контейнер */
+    justify-content: space-between; /* Элементы по краям: лого слева, меню справа */
+    align-items: center; /* Выравнивание по вертикали по центру */
+    padding: 20px 0; /* Внутренние отступы */
+}
+
+/* ЛОГОТИП С ГРАДИЕНТОМ */
+.logo {
+    font-size: 28px;
+    font-weight: 700; /* Жирное начертание */
+    background: linear-gradient(135deg, #60a5fa, #a78bfa); /* Градиент для текста */
+    background-clip: text; /* Стандартное свойство для обрезки фона под текст */
+    -webkit-background-clip: text; /* Для браузеров на WebKit (Chrome, Safari) */
+    -webkit-text-fill-color: transparent; /* Делает текст прозрачным, чтобы был виден градиент */
+}
+
+/* СПИСОК НАВИГАЦИОННЫХ ССЫЛОК */
+.nav-links {
+    display: flex;
+    gap: 40px; /* Расстояние между пунктами меню */
+    list-style: none; /* Убирает маркеры списка */
+}
+
+/* СТИЛИ ДЛЯ ССЫЛОК В МЕНЮ */
+.nav-links a {
+    text-decoration: none; /* Убирает подчеркивание */
+    color: #e5e5e5;
+    font-weight: 500;
+    transition: color 0.3s ease; /* Плавное изменение цвета при наведении */
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #60a5fa; /* Синий цвет при наведении */
+}
+
+/* БУРГЕР-МЕНЮ (СКРЫТО НА ДЕСКТОПЕ) */
+.burger {
+    display: none; /* Скрыто на десктопе */
+    cursor: pointer; /* Курсор-указатель при наведении */
+}
+
+/* ПОЛОСКИ БУРГЕР-МЕНЮ */
+.burger div {
+    width: 25px;
+    height: 2px;
+    background-color: #e5e5e5;
+    margin: 5px; /* Отступы между полосками */
+    transition: all 0.3s ease; /* Для анимации при открытии */
+}
+
+/* ГЛАВНАЯ СЕКЦИЯ (HERO) */
+.hero {
+    min-height: 100vh; /* Минимальная высота = вся высота окна браузера */
+    display: flex;
+    align-items: center; /* Вертикальное центрирование содержимого */
+    padding: 100px 0;
+    background: linear-gradient(135deg, #2a2b2c 0%, #464748 100%); /* Градиентный фон */
+    position: relative; /* Для позиционирования псевдоэлемента */
+    overflow: hidden; /* Скрывает выступающие части псевдоэлемента */
+}
+
+/* ДЕКОРАТИВНОЕ РАДИАЛЬНОЕ ПЯТНО НА ФОНЕ */
+.hero::before {
+    content: ''; /* Обязательно для псевдоэлемента */
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%); /* Радиальный градиент */
+    pointer-events: none; /* Элемент не реагирует на клики мыши */
+}
+
+/* СЕТКА ДЛЯ КОНТЕНТА HERO-СЕКЦИИ */
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Две равные колонки */
+    gap: 60px; /* Расстояние между колонками */
+    align-items: center;
+    position: relative;
+    z-index: 1; /* Выше, чем псевдоэлемент */
+}
+
+/* ЗАГОЛОВОК H1 */
+.hero-text h1 {
+    font-size: 56px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+/* ПОДСВЕТКА ИМЕНИ В ЗАГОЛОВКЕ */
+.highlight {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block; /* Чтобы градиент применялся правильно */
+}
+
+/* ИЗОБРАЖЕНИЕ ПРОФИЛЯ */
+.hero-image {
+    position: relative;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto; /* Центрирование */
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Сохраняет пропорции, обрезая лишнее */
+    border-radius: 50%; /* Круглая форма */
+    border: 4px solid white;
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2); /* Тень */
+    animation: float 6s ease-in-out infinite; /* Анимация "парения" */
+}
+
+/* АНИМАЦИЯ ПАРЕНИЯ */
+@keyframes float {
+    0%, 100% { transform: translateY(0); } /* Начало и конец - без смещения */
+    50% { transform: translateY(-15px); } /* Середина - поднято на 15px вверх */
+}
+
+/* ТЕХНОЛОГИЧЕСКИЕ БЕЙДЖИ */
+.tech-badge {
+    position: absolute; /* Абсолютное позиционирование относительно image-wrapper */
+    background: white;
+    color: #2563eb;
+    padding: 8px 16px;
+    border-radius: 30px; /* Скругленные края */
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* ПОЗИЦИОНИРОВАНИЕ КАЖДОГО БЕЙДЖА */
+.tech-badge:nth-child(2) { top: 15%; right: -10px; } /* Первый бейдж (React) */
+.tech-badge:nth-child(3) { bottom: 20%; left: -10px; } /* Второй бейдж (Vue) */
+.tech-badge:nth-child(4) { top: 45%; right: -20px; } /* Третий бейдж (TS) */
+
+/* КНОПКИ ПРИЗЫВА К ДЕЙСТВИЮ */
+.cta-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+/* БАЗОВЫЕ СТИЛИ ДЛЯ ВСЕХ КНОПОК */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease; /* Плавные изменения всех свойств */
+    cursor: pointer;
+    border: none;
+}
+
+/* ОСНОВНАЯ КНОПКА (С ГРАДИЕНТОМ) */
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px); /* Поднимается вверх при наведении */
+    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4); /* Увеличивается тень */
+}
+
+/* ВТОРИЧНАЯ КНОПКА */
+.btn-secondary {
+    background: white;
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* СЕКЦИЯ "ОБО МНЕ" */
+.about {
+    padding: 120px 0;
+    background: #0a0a0a;
+    color: #ffffff;
+}
+
+/* ЗАГОЛОВКИ СЕКЦИЙ */
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    color: #ffffff;
+    position: relative;
+}
+
+/* ДЕКОРАТИВНАЯ ПОЛОСКА ПОД ЗАГОЛОВКОМ */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%); /* Центрирование по горизонтали */
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    border-radius: 2px;
+}
+
+/* СЕТКА ДЛЯ КОНТЕНТА СЕКЦИИ "ОБО МНЕ" */
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Две колонки: текст занимает 2/3, статистика 1/3 */
+    gap: 60px;
+}
+
+/* ТЕГИ НАВЫКОВ */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap; /* Перенос на новую строку при нехватке места */
+    gap: 12px;
+}
+
+.skill-tags span {
+    background: rgba(255, 255, 255, 0.05);
+    color: #60a5fa;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    transition: all 0.3s ease;
+}
+
+.skill-tags span:hover {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    color: white;
+    transform: translateY(-2px);
+    border-color: transparent;
+}
+
+/* СТАТИСТИКА */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Три равные колонки */
+    gap: 30px;
+}
+
+.stat-item {
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px); /* Размытие фона */
+}
+
+.stat-number {
+    font-size: 42px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+/* СЕКЦИЯ "РАБОТЫ" (ПОРТФОЛИО) */
+.works {
+    padding: 120px 0;
+    background: #0f0f0f;
+}
+
+/* КНОПКИ ФИЛЬТРАЦИИ */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 12px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    color: #e5e5e5;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(96, 165, 250, 0.2);
+}
+
+/* ГАЛЕРЕЯ ПРОЕКТОВ (АДАПТИВНАЯ СЕТКА) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* Автоматически заполняет колонки, минимальная ширина 350px */
+    gap: 30px;
+}
+
+.work-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden; /* Скрывает выступающие части (нужно для скругления углов изображения) */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.work-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    opacity: 0.9;
+}
+
+.work-item:hover img {
+    transform: scale(1.05); /* Увеличение при наведении */
+    opacity: 1;
+}
+
+/* ОВЕРЛЕЙ (ПОЯВЛЯЕТСЯ ПРИ НАВЕДЕНИИ) */
+.work-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.7));
+    backdrop-filter: blur(5px);
+    color: white;
+    padding: 24px;
+    transform: translateY(100%); /* Изначально скрыт (сдвинут вниз) */
+    transition: transform 0.3s ease;
+    border-top: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.work-item:hover .work-overlay {
+    transform: translateY(0); /* Появляется при наведении */
+}
+
+/* СЕКЦИЯ КОНТАКТОВ */
+.contact {
+    padding: 120px 0;
+    background: #0a0a0a;
+}
+
+/* КОНТЕЙНЕР ДЛЯ КОНТАКТНОЙ ИНФОРМАЦИИ И ФОРМЫ */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Контакты занимают 1/3, форма 2/3 */
+    gap: 50px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 30px;
+    padding: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+/* ЭЛЕМЕНТ КОНТАКТНОЙ ИНФОРМАЦИИ (EMAIL/TELEFON) */
+.contact-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-item i {
+    font-size: 32px;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+}
+
+/* ССЫЛКИ В КОНТАКТАХ (EMAIL/TELEFON) */
+.contact-link {
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+/* Убираем подчеркивание у ссылок во всех состояниях */
+.contact-link:link,
+.contact-link:visited,
+.contact-link:hover,
+.contact-link:active {
+    text-decoration: none;
+}
+
+/* АНИМИРОВАННОЕ ПОДЧЕРКИВАНИЕ ПРИ НАВЕДЕНИИ */
+.contact-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0; /* Изначально ширина 0 */
+    height: 1px;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    transition: width 0.3s ease; /* Плавное расширение */
+}
+
+.contact-link:hover::after {
+    width: 100%; /* При наведении линия расширяется на всю ширину */
+}
+
+/* ФОРМА ОБРАТНОЙ СВЯЗИ */
+.contact-form {
+    display: grid;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-family: inherit; /* Наследует шрифт от body */
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.03);
+    color: white;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none; /* Убирает стандартную обводку браузера */
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1); /* Свечение вокруг поля */
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ПОДВАЛ САЙТА */
+footer {
+    background: #0f0f0f;
+    padding: 50px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* СОЦИАЛЬНЫЕ ССЫЛКИ */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 50%; /* Круглая форма */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-links a:hover {
+    color: white;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    transform: translateY(-3px);
+    border-color: transparent;
+}
+
+/* МЕДИА-ЗАПРОСЫ ДЛЯ АДАПТИВНОСТИ */
+
+/* ПЛАНШЕТЫ (до 992px) */
+@media screen and (max-width: 992px) {
+    .hero-text h1 {
+        font-size: 48px; /* Уменьшаем заголовок */
+    }
+    
+    .image-wrapper {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+/* МОБИЛЬНЫЕ УСТРОЙСТВА (до 768px) */
+@media screen and (max-width: 768px) {
+    /* АКТИВАЦИЯ БУРГЕР-МЕНЮ */
+    .nav-links {
+        position: fixed;
+        right: -100%; /* Скрыто за правым краем */
+        top: 80px;
+        height: calc(100vh - 80px); /* Высота = вся высота экрана минус высота шапки */
+        background: #0a0a0a;
+        flex-direction: column; /* Вертикальное расположение пунктов */
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        transition: right 0.5s ease; /* Плавное выезжание */
+        z-index: 999;
+        gap: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links.active {
+        right: 0; /* При добавлении класса active - показываем меню */
+    }
+
+    .burger {
+        display: block; /* Показываем бургер-меню */
+    }
+
+    /* ИЗМЕНЕНИЕ СЕТОК НА МОБИЛЬНЫХ */
+    .hero-content,
+    .about-content,
+    .contact-content {
+        grid-template-columns: 1fr; /* Одна колонка */
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .cta-buttons {
+        justify-content: center;
+    }
+
+    .stats {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+/* МАЛЕНЬКИЕ МОБИЛЬНЫЕ (до 480px) */
+@media screen and (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .image-wrapper {
+        width: 250px;
+        height: 250px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr; /* Статистика в одну колонку */
+    }
+
+    .contact-form {
+        padding: 25px; /* Уменьшаем отступы в форме */
+    }
+}
+
+/* ДЛЯ УСТРОЙСТВ С СЕНСОРНЫМ ЭКРАНОМ */
+@media (hover: none) {
+    /* Отключаем hover-эффекты, которые не работают на тач-устройствах */
+    .contact-link::after {
+        display: none;
+    }
+    
+    .contact-link:active {
+        color: #60a5fa; /* Вместо hover используем active */
+    }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html> <!-- Объявление типа документа - говорит браузеру, что это HTML5 документ -->
+<html lang="ru"> <!-- Корневой элемент страницы с указанием языка содержимого (русский) -->
+<head>
+    <!-- Служебная информация о странице (мета-данные) -->
+    <meta charset="UTF-8"> <!-- Указывает кодировку символов UTF-8 (поддержка русского языка) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Обеспечивает правильное отображение на мобильных устройствах -->
+    <title>Александр | Frontend Developer Portfolio</title> <!-- Заголовок страницы (отображается во вкладке браузера) -->
+    <!-- Подключение Font Awesome для иконок (версия 6.4.0) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключение внешнего файла со стилями -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- ШАПКА САЙТА (HEADER) - навигационное меню -->
+    <header>
+        <div class="container"> <!-- Контейнер для центрирования содержимого с отступами -->
+            <nav> <!-- Навигационное меню -->
+                <div class="logo">Александр</div> <!-- Логотип/имя в левой части -->
+                <ul class="nav-links"> <!-- Список ссылок навигации -->
+                    <li><a href="#home">Главная</a></li> <!-- Ссылка на главную секцию (якорь) -->
+                    <li><a href="#about">Обо мне</a></li> <!-- Ссылка на секцию "Обо мне" -->
+                    <li><a href="#works">Работы</a></li> <!-- Ссылка на секцию "Работы" -->
+                    <li><a href="#contact">Контакты</a></li> <!-- Ссылка на секцию "Контакты" -->
+                </ul>
+                <!-- Бургер-меню для мобильной версии (3 полоски) -->
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ГЛАВНАЯ СЕКЦИЯ (HERO) - приветственный блок -->
+    <section id="home" class="hero"> <!-- Секция с якорем home -->
+        <div class="container">
+            <div class="hero-content"> <!-- Флекс-контейнер для текста и изображения -->
+                <div class="hero-text"> <!-- Блок с приветственным текстом -->
+                    <h1>Привет, я <span class="highlight">Александр</span></h1> <!-- Заголовок с подсветкой имени -->
+                    <h2>Frontend разработчик</h2> <!-- Подзаголовок -->
+                    <p>Создаю современные, адаптивные и производительные веб-приложения с использованием передовых технологий</p> <!-- Описание -->
+                    <div class="cta-buttons"> <!-- Кнопки призыва к действию (Call To Action) -->
+                        <a href="#works" class="btn btn-primary">Мои работы</a> <!-- Основная кнопка -->
+                        <a href="#contact" class="btn btn-secondary">Связаться</a> <!-- Вторичная кнопка -->
+                    </div>
+                </div>
+                <div class="hero-image"> <!-- Блок с изображением профиля -->
+                    <div class="image-wrapper"> <!-- Обертка для позиционирования бейджей -->
+                        <img src="./img/hero_img.png" alt="Александр" id="profile-img"> <!-- Фото профиля -->
+                        <!-- Технологические бейджи (декоративные элементы) -->
+                        <div class="tech-badge">React</div>
+                        <div class="tech-badge">Vue</div>
+                        <div class="tech-badge">TS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ "ОБО МНЕ" (ABOUT) -->
+    <section id="about" class="about"> <!-- Секция с якорем about -->
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2> <!-- Заголовок секции -->
+            <div class="about-content"> <!-- Флекс-контейнер для текста и статистики -->
+                <div class="about-text"> <!-- Текстовая часть -->
+                    <p>Я фронтенд-разработчик с 5-летним опытом создания современных веб-интерфейсов. Специализируюсь на React, Vue.js и TypeScript. Постоянно изучаю новые технологии и лучшие практики разработки.</p>
+                    <div class="skills"> <!-- Блок с навыками -->
+                        <h3>Мои навыки:</h3>
+                        <div class="skill-tags"> <!-- Контейнер для тегов навыков -->
+                            <span>HTML5/CSS3</span> <!-- Каждый навык - отдельный тег -->
+                            <span>JavaScript/ES6+</span>
+                            <span>TypeScript</span>
+                            <span>React</span>
+                            <span>Vue.js</span>
+                            <span>Next.js</span>
+                            <span>Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats"> <!-- Блок со статистикой (для анимации чисел) -->
+                    <div class="stat-item"> <!-- Элемент статистики -->
+                        <div class="stat-number" data-target="5">0</div> <!-- Число с data-атрибутом target (целевое значение) -->
+                        <div class="stat-label">Лет опыта</div> <!-- Подпись -->
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Проектов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="20">0</div>
+                        <div class="stat-label">Клиентов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ "МОИ РАБОТЫ" (WORKS) - портфолио с фильтрацией -->
+    <section id="works" class="works"> <!-- Секция с якорем works -->
+        <div class="container">
+            <h2 class="section-title">Мои работы</h2>
+            <!-- Кнопки фильтрации проектов (управление через JavaScript) -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button> <!-- data-filter определяет категорию -->
+                <button class="filter-btn" data-filter="react">React</button>
+                <button class="filter-btn" data-filter="vue">Vue</button>
+                <button class="filter-btn" data-filter="landing">Лендинги</button>
+            </div>
+            <!-- ГАЛЕРЕЯ ПРОЕКТОВ -->
+            <div class="gallery" id="gallery">
+                <!-- Каждый элемент работы имеет data-category для фильтрации -->
+                <div class="work-item" data-category="react">
+                    <img src="./img/online_store.png" alt="Интернет-магазин" loading="lazy"> <!-- loading="lazy" для отложенной загрузки -->
+                    <div class="work-overlay"> <!-- Оверлей (появляется при наведении) -->
+                        <h3>Интернет-магазин</h3> <!-- Название проекта -->
+                        <p>React, Redux, Node.js</p> <!-- Используемые технологии -->
+                    </div>
+                </div>
+                <div class="work-item" data-category="react">
+                    <img src="./img/control_panel.png" alt="Панель управления" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Панель управления</h3>
+                        <p>React, Material-UI, Recharts</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="vue">
+                    <img src="./img/corporate_website.png" alt="Корпоративный сайт" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Корпоративный сайт</h3>
+                        <p>Vue.js, Vuex, Vuetify</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="landing">
+                    <img src="./img/landing_page.png" alt="Лендинг бизнес-центра" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Лендинг бизнес-центра</h3>
+                        <p>HTML5, CSS3, JavaScript</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="react">
+                    <img src="./img/mobile_aplication.png" alt="Мобильное приложение" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Мобильное приложение</h3>
+                        <p>React Native, Firebase</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="landing">
+                    <img src="./img/portfolio_website.png" alt="Сайт портфолио" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Сайт портфолио</h3>
+                        <p>Vue.js, GSAP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ "КОНТАКТЫ" (CONTACT) -->
+    <section id="contact" class="contact"> <!-- Секция с якорем contact -->
+        <div class="container">
+            <h2 class="section-title">Свяжитесь со мной</h2>
+            <div class="contact-content"> <!-- Флекс-контейнер для контактной информации и формы -->
+                <div class="contact-info"> <!-- Блок с контактными данными -->
+                    <!-- Email контакт -->
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i> <!-- Иконка конверта -->
+                        <h3>Email</h3>
+                        <a href="mailto:alexander.dev@email.com" class="contact-link">alexander.dev@email.com</a> <!-- mailto: открывает почтовый клиент -->
+                    </div>
+                    <!-- Телефон контакт -->
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i> <!-- Иконка телефона -->
+                        <h3>Телефон</h3>
+                        <a href="tel:+373123456789" class="contact-link">+373123456789</a> <!-- tel: открывает приложение для звонков -->
+                    </div>
+                </div>
+                <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+                <form class="contact-form" id="contact-form">
+                    <input type="text" placeholder="Ваше имя" required> <!-- required - обязательное поле -->
+                    <input type="email" placeholder="Ваш Email" required> <!-- type="email" проверяет формат email -->
+                    <textarea placeholder="Ваше сообщение" rows="5" required></textarea> <!-- Многострочное поле для сообщения -->
+                    <button type="submit" class="btn btn-primary">Отправить</button> <!-- Кнопка отправки формы -->
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ САЙТА (FOOTER) -->
+    <footer>
+        <div class="container">
+            <div class="social-links"> <!-- Ссылки на социальные сети -->
+                <a href="#"><i class="fab fa-instagram"></i></a> <!-- Иконка Instagram -->
+                <a href="#"><i class="fab fa-whatsapp"></i></a> <!-- Иконка WhatsApp -->
+                <a href="#"><i class="fab fa-facebook"></i></a> <!-- Иконка Facebook -->
+            </div>
+            <p>&copy; 2026 Александр. Все права защищены.</p> <!-- Копирайт (спецсимвол &copy;) -->
+        </div>
+    </footer>
+
+    <!-- Подключение внешнего JavaScript файла -->
+    <script src="./script.js"></script>
+</body>
+</html>
