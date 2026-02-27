@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Александр | Frontend Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Александр</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#works">Работы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Привет, я <span class="highlight">Александр</span></h1>
+                    <h2>Frontend разработчик</h2>
+                    <p>Создаю современные, адаптивные и производительные веб-приложения с использованием передовых технологий</p>
+                    <div class="cta-buttons">
+                        <a href="#works" class="btn btn-primary">Мои работы</a>
+                        <a href="#contact" class="btn btn-secondary">Связаться</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <img src="./img/hero_img.png" alt="Александр" id="profile-img">
+                        <div class="tech-badge">React</div>
+                        <div class="tech-badge">Vue</div>
+                        <div class="tech-badge">TS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Я фронтенд-разработчик с 5-летним опытом создания современных веб-интерфейсов. Специализируюсь на React, Vue.js и TypeScript. Постоянно изучаю новые технологии и лучшие практики разработки.</p>
+                    <div class="skills">
+                        <h3>Мои навыки:</h3>
+                        <div class="skill-tags">
+                            <span>HTML5/CSS3</span>
+                            <span>JavaScript/ES6+</span>
+                            <span>TypeScript</span>
+                            <span>React</span>
+                            <span>Vue.js</span>
+                            <span>Next.js</span>
+                            <span>Node.js</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-label">Лет опыта</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Проектов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="20">0</div>
+                        <div class="stat-label">Клиентов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="works" class="works">
+        <div class="container">
+            <h2 class="section-title">Мои работы</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="react">React</button>
+                <button class="filter-btn" data-filter="vue">Vue</button>
+                <button class="filter-btn" data-filter="landing">Лендинги</button>
+            </div>
+            <div class="gallery" id="gallery">
+                <div class="work-item" data-category="react">
+                    <img src="./img/online_store.png" alt="Интернет-магазин" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Интернет-магазин</h3>
+                        <p>React, Redux, Node.js</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="react">
+                    <img src="./img/control_panel.png" alt="Панель управления" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Панель управления</h3>
+                        <p>React, Material-UI, Recharts</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="vue">
+                    <img src="./img/corporate_website.png" alt="Корпоративный сайт" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Корпоративный сайт</h3>
+                        <p>Vue.js, Vuex, Vuetify</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="landing">
+                    <img src="./img/landing_page.png" alt="Лендинг бизнес-центра" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Лендинг бизнес-центра</h3>
+                        <p>HTML5, CSS3, JavaScript</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="react">
+                    <img src="./img/mobile_aplication.png" alt="Мобильное приложение" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Мобильное приложение</h3>
+                        <p>React Native, Firebase</p>
+                    </div>
+                </div>
+                <div class="work-item" data-category="landing">
+                    <img src="./img/portfolio_website.png" alt="Сайт портфолио" loading="lazy">
+                    <div class="work-overlay">
+                        <h3>Сайт портфолио</h3>
+                        <p>Vue.js, GSAP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь со мной</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <a href="mailto:alexander.dev@email.com" class="contact-link">alexander.dev@email.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Телефон</h3>
+                        <a href="tel:+373123456789" class="contact-link">+373123456789</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contact-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Ваш Email" required>
+                    <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p>&copy; 2026 Александр. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
